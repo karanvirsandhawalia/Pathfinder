@@ -1,0 +1,442 @@
+/* ── Browse Courses ── */
+
+.bc-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── Header ── */
+.bc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.bc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.bc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.bc-back:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.bc-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.bc-count {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+}
+
+/* ── Content ── */
+.bc-content {
+  padding: 24px 28px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bc-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 20px;
+  color: #6b7280;
+}
+
+.bc-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: bc-spin 0.65s linear infinite;
+  margin-bottom: 14px;
+}
+@keyframes bc-spin {
+  to { transform: rotate(360deg); }
+}
+
+.bc-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* ── Grid ── */
+.bc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+/* ── Card ── */
+.bc-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.bc-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+
+.bc-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.bc-code {
+  font-size: 13px;
+  font-weight: 700;
+  color: #3b82f6;
+  letter-spacing: 0.4px;
+  font-family: 'Consolas', 'SF Mono', 'Fira Code', monospace;
+}
+
+.bc-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.bc-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.bc-desc {
+  font-size: 13.5px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0 0 12px;
+  flex: 1;
+}
+
+/* ── Meta Chips ── */
+.bc-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.bc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #4b5563;
+  background: #f3f4f6;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* ── Expanded Details ── */
+.bc-details {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bc-detail {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.bc-detail-label {
+  font-weight: 600;
+  color: #374151;
+  margin-right: 6px;
+}
+
+/* ── Toggle ── */
+.bc-toggle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b82f6;
+  margin-top: 4px;
+  user-select: none;
+}
+.bc-card:hover .bc-toggle {
+  color: #2563eb;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .bc-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+  .bc-content {
+    padding: 16px;
+  }
+  .bc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Search & Filter Controls ── */
+.bc-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.bc-search-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background-color: #fafafa;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bc-search-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: white;
+}
+
+.bc-level-select {
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #fafafa;
+  cursor: pointer;
+  outline: none;
+  color: #374151;
+  min-width: 140px;
+}
+
+.bc-level-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: white;
+}
+
+/* ── Load More ── */
+.bc-load-more-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 16px;
+}
+
+.bc-load-more {
+  padding: 12px 32px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bc-load-more:hover {
+  background: #2563eb;
+}
+
+/* ── Responsive controls ── */
+@media (max-width: 768px) {
+  .bc-controls {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bc-level-select {
+    width: 100%;
+  }
+}
+
+/* ── Reviews Section ── */
+.bc-reviews-section {
+  margin-top: 4px;
+}
+
+.bc-reviews-section h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bc-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.bc-review-item {
+  position: relative;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px 12px 14px;
+  overflow: hidden;
+}
+
+.bc-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-right: 56px;
+}
+
+.bc-review-delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: 1px solid #fca5a5;
+  color: #ef4444;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.bc-review-delete-btn:hover { background: #ef4444; color: #fff; }
+
+.bc-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: inherit;
+}
+.bc-confirm-box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+}
+.bc-confirm-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 16px;
+}
+.bc-confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.bc-confirm-cancel {
+  padding: 7px 20px;
+  border-radius: 7px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bc-confirm-cancel:hover { background: #f3f4f6; }
+.bc-confirm-delete {
+  padding: 7px 20px;
+  border-radius: 7px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bc-confirm-delete:hover { background: #dc2626; }
+
+.bc-review-date {
+  font-size: 0.78em;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+.bc-review-body {
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.bc-review-toggle {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 0.8em;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 0;
+  margin-top: 2px;
+}
+.bc-review-toggle:hover { text-decoration: underline; }
+
+.bc-review-text {
+  margin: 0;
+  font-size: 0.88em;
+  color: #374151;
+  line-height: 1.5;
+  word-break: break-word;
+}
